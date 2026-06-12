@@ -39,6 +39,7 @@ class TrainingLogger:
         run_name: str | None = None,
         config: dict | None = None,
         tags: list[str] | None = None,
+        group: str | None = None,
         notes: str | None = None,
         disabled: bool = False,
     ) -> None:
@@ -48,6 +49,8 @@ class TrainingLogger:
             run_name:  human-readable name, e.g. "CAF-Delaware-trial3-seed42".
             config:    hyperparams / metadata dict logged to wandb run config.
             tags:      list of tags, e.g. ["CAF", "Delaware", "optuna"].
+            group:     group name — runs sharing it are collapsed into one group in
+                       the wandb UI (e.g. the 3 seeds of one study → "Delaware-v11").
             notes:     free-text notes shown in wandb UI.
             disabled:  set True to skip wandb entirely (dry-run / testing).
         """
@@ -65,6 +68,7 @@ class TrainingLogger:
                 name=run_name,
                 config=config or {},
                 tags=tags or [],
+                group=group,
                 notes=notes,
                 # GPU metrics are captured automatically by wandb
             )
